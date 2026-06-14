@@ -1,0 +1,213 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #0a1929;
+  --bg-secondary: #0d2137;
+  --bg-tertiary: #102a43;
+  --border-color: rgba(0, 212, 255, 0.12);
+  --glow-green: rgba(0, 255, 136, 0.15);
+  --glow-blue: rgba(0, 212, 255, 0.15);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  background: var(--bg-primary);
+  color: #e2e8f0;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  overflow: hidden;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 212, 255, 0.3);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 212, 255, 0.5);
+}
+
+@layer components {
+  .glass-card {
+    background: linear-gradient(135deg, rgba(13, 33, 55, 0.8), rgba(16, 42, 67, 0.6));
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+  }
+
+  .glass-card-hover {
+    transition: all 0.3s ease;
+  }
+
+  .glass-card-hover:hover {
+    border-color: rgba(0, 212, 255, 0.25);
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.08);
+  }
+
+  .glow-green {
+    box-shadow: 0 0 15px var(--glow-green), inset 0 0 15px rgba(0, 255, 136, 0.05);
+  }
+
+  .glow-blue {
+    box-shadow: 0 0 15px var(--glow-blue), inset 0 0 15px rgba(0, 212, 255, 0.05);
+  }
+
+  .terminal-text {
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  .status-dot-green {
+    background: #00ff88;
+    box-shadow: 0 0 6px rgba(0, 255, 136, 0.6);
+  }
+
+  .status-dot-yellow {
+    background: #ffd700;
+    box-shadow: 0 0 6px rgba(255, 215, 0, 0.6);
+  }
+
+  .status-dot-red {
+    background: #ff3366;
+    box-shadow: 0 0 6px rgba(255, 51, 102, 0.6);
+  }
+
+  .status-dot-blue {
+    background: #00d4ff;
+    box-shadow: 0 0 6px rgba(0, 212, 255, 0.6);
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #27b99a, #1a9a80);
+    border: 1px solid rgba(0, 255, 136, 0.3);
+    color: white;
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    cursor: pointer;
+  }
+
+  .btn-primary:hover {
+    box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+    border-color: rgba(0, 255, 136, 0.5);
+    transform: translateY(-1px);
+  }
+
+  .btn-primary:active {
+    transform: translateY(0);
+  }
+
+  .btn-danger {
+    background: linear-gradient(135deg, #ff3366, #cc2952);
+    border: 1px solid rgba(255, 51, 102, 0.3);
+    color: white;
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    cursor: pointer;
+  }
+
+  .btn-danger:hover {
+    box-shadow: 0 0 20px rgba(255, 51, 102, 0.3);
+    transform: translateY(-1px);
+  }
+
+  .input-dark {
+    background: rgba(10, 25, 41, 0.8);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 10px 14px;
+    color: #e2e8f0;
+    font-size: 14px;
+    transition: border-color 0.2s ease;
+    outline: none;
+    width: 100%;
+  }
+
+  .input-dark:focus {
+    border-color: rgba(0, 212, 255, 0.4);
+    box-shadow: 0 0 10px rgba(0, 212, 255, 0.1);
+  }
+
+  .input-dark::placeholder {
+    color: #627d98;
+  }
+
+  .sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    color: #829ab1;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 14px;
+  }
+
+  .sidebar-link:hover {
+    background: rgba(0, 212, 255, 0.08);
+    color: #c1f0e6;
+  }
+
+  .sidebar-link.active {
+    background: rgba(0, 255, 136, 0.1);
+    border: 1px solid rgba(0, 255, 136, 0.2);
+    color: #00ff88;
+  }
+
+  .metric-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .feed-line {
+    animation: slideInRight 0.15s ease-out;
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
